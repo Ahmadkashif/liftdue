@@ -1,0 +1,50 @@
+{
+ "weights": {
+  "missed_last": 1.9780862226708193,
+  "missed_before": 0.8081800728081071,
+  "missed_both": 0.6697788261487249,
+  "missed_third": 0.5659114912963558,
+  "open_defect_last": 0.8323152621572523,
+  "open_defect_before": 0.27319830958733216,
+  "others_missed_last": 0.3518454710621263,
+  "others_missed_before": 0.11130091662524569,
+  "others_open_defect": 0.5640113330268006,
+  "only_lift": 0.7596727129492273,
+  "log_lifts_in_building": 0.0895161325042738,
+  "area_rate": -0.32458087576188005,
+  "is_accessibility_lift": 1.0969201583106987,
+  "is_escalator": 0.4309132684771058,
+  "is_dumbwaiter": 1.414140988545149,
+  "in_brooklyn": 0.16621244612259736,
+  "in_queens": 0.009969861449345948,
+  "in_bronx": 0.13895635656193808,
+  "in_staten_island": 0.11168834820811462
+ },
+ "start": -4.0638568355085765,
+ "average": {
+  "missed_last": 0.09126706527812609,
+  "missed_before": 0.09730783275917444,
+  "missed_both": 0.05204387365864604,
+  "missed_third": 0.06006889906682682,
+  "open_defect_last": 0.12844000369573538,
+  "open_defect_before": 0.1253910220028246,
+  "others_missed_last": 0.0539313385161652,
+  "others_missed_before": 0.05994130820233486,
+  "others_open_defect": 0.09166303692655796,
+  "only_lift": 0.30073166761259895,
+  "log_lifts_in_building": 1.1507924286960207,
+  "area_rate": 0.08956801556104933,
+  "is_accessibility_lift": 0.08162735548134753,
+  "is_escalator": 0.031409351090461925,
+  "is_dumbwaiter": 0.014021796039403579,
+  "in_brooklyn": 0.21260157772703475,
+  "in_queens": 0.14267738429928417,
+  "in_bronx": 0.10258745473824074,
+  "in_staten_island": 0.019987768875748498
+ },
+ "fit": [
+  2021,
+  2022,
+  2023
+ ]
+}

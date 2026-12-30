@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>liftdue: which lifts will miss their safety test?</title>
+<style>
+:root{--ink:#22261f;--soft:#646a5c;--line:#dcd8c8;--bg:#f6f3e8;--a:#1d6fa8;--b:#b06a00;--dark:#24332a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1060px;margin:0 auto;padding:40px 20px 60px}h1,h2,h3{font-weight:normal;line-height:1.12;margin:0 0 10px}
+h1{font-size:clamp(30px,5.2vw,50px);max-width:17ch}h2{font-size:27px}h3{font-size:18px}p{margin:0 0 12px;max-width:66ch}
+.soft,.tag,table,label,select,.why,svg text{font-family:system-ui,sans-serif}.soft{color:var(--soft);font-size:14px}.tag{font-size:13px;color:var(--soft);margin-bottom:12px}
+section{border-top:1px solid var(--ink);padding-top:22px;margin-top:38px}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:34px}.shaft{list-style:none;margin:0;padding:10px;background:var(--dark);border-radius:10px;color:#f6f3e8}
+.shaft li{display:grid;grid-template-columns:44px 1fr 62px;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid #42554a}.shaft li:last-child{border:0}
+.btn{width:40px;height:40px;border-radius:50%;border:2px solid #d9b25f;display:grid;place-items:center;font-size:14px;font-family:system-ui,sans-serif}.hot .btn{background:#d9b25f;color:#22261f}
+.why{font-size:13px;color:#c6cfc6;display:block}.pct{text-align:right;font-size:22px;font-variant-numeric:tabular-nums}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;align-self:start}.panel label{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:14px;padding:6px 0;align-items:center}
+select{font-size:14px;padding:4px;max-width:160px}.out{font-size:46px;line-height:1;margin:12px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}svg{width:100%;height:auto;display:block}svg text{font-size:13px;fill:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}
+@media(max-width:760px){.cols,.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="tag">Recorded test on New York City's public records, plus made-up buildings to try</div>
+<h1>Which lifts will miss their next safety test?</h1>
+<p>Every year a lift's owner must have it tested and send the city proof. liftdue ranks lifts by the risk that no test gets filed, so a service manager knows whom to call first in January.</p>
+<section><h2 id="head"></h2><p id="lead"></p><div class="two" id="bars"></div><p class="soft" id="simple" style="margin-top:12px"></p></section>
+<section><h2>January's call list</h2><p class="soft">Six made-up buildings, scored for <span id="yr"></span> with the real model. The percentages rank lifts; read them as a little too high (see below).</p>
+<div class="cols"><ol class="shaft" id="list"></ol><div class="panel"><h3>Try one lift</h3><div id="form"></div><div class="out" id="out" aria-live="polite"></div><p class="soft" id="why"></p></div></div></section>
+<section><h2>Is the percentage right?</h2><p id="cal"></p><div class="scroll" id="table"></div>
+<p class="soft" style="margin-top:14px">Data: DOB NOW Elevator Safety Compliance and DOB Safety Violations, NYC Open Data, downloaded 31 December 2026, changed into one row per lift and year. A missed filing is a paperwork record. It does not show that a lift is unsafe. No language model is used. Not legal advice.</p></section>
+</main><script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),R=D.r,p=(v,d=0)=>(100*v).toFixed(d)+"%",n=v=>v.toLocaleString("en-US"),esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+$("head").textContent=`In the riskiest 5%, ${p(R.all.top)} missed the filing`;
+$("lead").textContent=`We ranked ${n(R.all.lifts)} lifts for ${R.held_out} using only test years up to ${R.held_out-2}, which is all that was public on 1 January ${R.held_out}. Across all of them, ${p(R.all.rate,1)} missed the filing.`;
+$("simple").textContent=`The simple rule sorts by the lift's own past misses, then its building's. It is nearly as good at finding repeat cases. The model helps most with lifts that have no known miss, where the rule has little to go on.`;
+$("bars").innerHTML=[["Every lift",R.all,.7],["Lifts with no known miss",R.clean,.1]].map(([t,s,max])=>{const X=v=>300*v/max;return`<div><h3>${t}</h3><svg viewBox="0 0 440 150" role="img" aria-label="${t}: ${p(s.top,1)} missed in the model's top 5%, ${p(s.simple_top,1)} in the simple rule's, ${p(s.rate,1)} overall">${[["Top 5% by liftdue",s.top,"#1d6fa8"],["Top 5% by simple rule",s.simple_top,"#b06a00"],["All of them",s.rate,"#8b8f84"]].map(([l,v,c],i)=>`<g><title>${l}: ${p(v,1)} missed the filing</title><text x="0" y="${i*49+13}">${l}</text><path d="M0,${i*49+19}h${Math.max(0,X(v)-4)}q4,0 4,4v10q0,4 -4,4h-${Math.max(0,X(v)-4)}z" fill="${c}"/><text x="${X(v)+8}" y="${i*49+33}">${p(v,1)}</text></g>`).join("")}</svg></div>`}).join("");
+$("yr").textContent=D.year;
+$("list").innerHTML=D.lifts.slice(0,9).map((l,i)=>`<li class="${l.risk>.3?"hot":""}"><span class="btn">${l.lift}</span><span>${esc(l.building)}, ${l.type.toLowerCase()}<span class="why">${esc(l.why.slice(0,2).join("; ")||"nothing stands out")}</span></span><span class="pct">${p(l.risk)}</span></li>`).join("");
+const W=D.m.weights,yes=[["0","No"],["1","Yes"]],Q=[["kind","Kind of lift",[["","Elevator"],["is_accessibility_lift","Accessibility lift"],["is_escalator","Escalator"],["is_dumbwaiter","Dumbwaiter"]]],["missed_last",`Missed the ${D.year-2} filing`,yes],["missed_before",`Missed the ${D.year-3} filing`,yes],["open_defect_last",`Unproven repair in ${D.year-2}`,yes],["others","Other lifts in the building",[["0","None"],["1","One"],["4","Four"],["19","Nineteen"]]],["om",`Share of those that missed ${D.year-2}`,[["0","None"],["0.5","Half"],["1","All"]]]];
+$("form").innerHTML=Q.map(([k,t,o])=>`<label>${t}<select id="f_${k}">${o.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>`).join("");
+function go(){const v=k=>$("f_"+k).value,x=Object.fromEntries(D.names.map(k=>[k,0]));x.area_rate=D.m.average.area_rate;if(v("kind"))x[v("kind")]=1;for(const k of["missed_last","missed_before","open_defect_last"])x[k]=+v(k);x.missed_both=x.missed_last*x.missed_before;const o=+v("others");$("f_om").disabled=!o;x.only_lift=+!o;x.log_lifts_in_building=Math.log(o+1);x.others_missed_last=o?+v("om"):0;
+const z=D.names.reduce((s,k)=>s+W[k]*x[k],D.m.start),why=D.names.map(k=>[W[k]*(x[k]-D.m.average[k]),k]).filter(a=>a[0]>.1&&D.words[a[1]]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(a=>D.words[a[1]]);
+$("out").textContent=p(1/(1+Math.exp(-z)));$("why").textContent="risk of no filing, for a Manhattan lift. "+(why.length?"Pushed up by: "+why.join("; ")+".":"Nothing pushes it up.")}
+$("f_missed_last").value="1";$("form").onchange=go;go();
+$("cal").textContent=`Partly. Misses have become rarer since 2022, so the model expected ${p(R.said,1)} and ${p(R.all.rate,1)} happened. The order holds: each step up in predicted risk had about as many misses or more.`;
+$("table").innerHTML=`<table><tr><th>Lifts, from lowest to highest risk</th><th>Lifts</th><th>Predicted</th><th>Missed</th></tr>${R.bands.map((b,i)=>`<tr><td>${i==0?"Lowest tenth":i==9?"Highest tenth":"Tenth "+(i+1)}</td><td>${n(b.lifts)}</td><td>${p(b.said,1)}</td><td>${p(b.missed,1)}</td></tr>`).join("")}</table>`;
+</script></body></html>
